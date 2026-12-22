@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+06_Export/
+.env
+__pycache__/
+.DS_Store
+05_Code/out/
+03_Audio/voice.wav
+03_Audio/mix.wav
+05_Code/remotion/public/mix.wav

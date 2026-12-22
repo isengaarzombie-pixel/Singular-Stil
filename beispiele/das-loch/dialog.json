@@ -1,0 +1,88 @@
+{
+ "titel": "Das Loch",
+ "sprache": "de",
+ "modell": "eleven_v3",
+ "nachlauf": 1.6,
+ "zeilen": [
+  {
+   "sprecher": "erzaehler",
+   "text": "Das ist Herr Sebastian Singular. Er besteht aus einer einzigen Linie, und heute hat er gute Laune.",
+   "pause": 1.2
+  },
+  {
+   "sprecher": "singular",
+   "text": "Dumdi bamdi, pomm pomm.",
+   "pause": 0.3
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Bis die Linie aufhört.",
+   "pause": 0.6
+  },
+  {
+   "sprecher": "singular",
+   "text": "Ö? Wa blonka?",
+   "pause": 0.5
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Zuständig ist der Zeichner. Herr Singular reicht Beschwerde ein.",
+   "pause": 0.5
+  },
+  {
+   "sprecher": "singular",
+   "text": "Blonka! Blonka rabutzi! Skribolo, pfratz!",
+   "pause": 0.35
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Der Zeichner liefert. Einen Kaktus.",
+   "pause": 0.7
+  },
+  {
+   "sprecher": "singular",
+   "text": "Aijaijai! Pikkapikk!",
+   "pause": 0.45
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Er bessert nach. Mit einer Badewanne.",
+   "pause": 0.8
+  },
+  {
+   "sprecher": "singular",
+   "text": "Badda wusch?!",
+   "pause": 0.6
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Also packt Herr Singular das Ende der Linie selbst und zieht.",
+   "pause": 1.1
+  },
+  {
+   "sprecher": "singular",
+   "text": "Hnnng! Hopp!",
+   "pause": 0.35
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Das Loch ist zu. Herr Singular ist zufrieden.",
+   "pause": 0.9
+  },
+  {
+   "sprecher": "singular",
+   "text": "Dumdi bamdi, pomm.",
+   "pause": 0.35
+  },
+  {
+   "sprecher": "erzaehler",
+   "text": "Er hätte nur mal nachsehen sollen, woher die Linie kam.",
+   "pause": 0.6
+  },
+  {
+   "sprecher": "singular",
+   "text": "Ö?",
+   "pause": 1.6
+  }
+ ]
+}

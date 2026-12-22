@@ -1,0 +1,19 @@
+{
+ "titel": "Beispiel Inflation",
+ "sprache": "de",
+ "modell": "eleven_v3",
+ "nachlauf": 2.2,
+ "zeilen": [
+  { "sprecher": "erzaehler", "text": "Das ist Herr Sebastian Singular. Er hat gespart." },
+  { "sprecher": "singular", "text": "Dumdi bamdi, pomm!", "sprich": "[humming happily] Dumdi bamdi, pomm!" },
+  { "sprecher": "erzaehler", "text": "Für sein Geld bekommt er genau ein Brot." },
+  { "sprecher": "singular", "text": "Mampfo!", "sprich": "[delighted] Mampfo!" },
+  { "sprecher": "erzaehler", "text": "Dann kommt die Inflation. Das Brot bleibt gleich. Nur der Preis steigt.", "pause": 0.7 },
+  { "sprecher": "singular", "text": "Ö? Wa blonka?", "sprich": "[confused] Ö? Wa blonka?" },
+  { "sprecher": "erzaehler", "text": "Herr Singular läuft hinterher. Der Preis läuft auch.", "pause": 0.6 },
+  { "sprecher": "singular", "text": "Blonka! Rabutzi! Skribolo, pfratz!", "sprich": "[furious, shouting] Blonka! Rabutzi! Skribolo, pfratz!", "pause": 0.9 },
+  { "sprecher": "erzaehler", "text": "Sein Geld ist noch da. Es kauft nur weniger.", "pause": 0.8 },
+  { "sprecher": "singular", "text": "Hmpf.", "sprich": "[grumbling] Hmpf." },
+  { "sprecher": "erzaehler", "text": "Merke: Geld, das nur herumliegt, wird ganz leise kleiner.", "pause": 0.7 }
+ ]
+}

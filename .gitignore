@@ -1,0 +1,11 @@
+.env
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+out/
+.venv/
+vorlage/05_Code/figur/data.js
+vorlage/03_Audio/voice.wav
+vorlage/03_Audio/zeiten.json
+vorlage/05_Code/storyboard/

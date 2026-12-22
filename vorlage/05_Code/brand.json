@@ -1,0 +1,53 @@
+{
+  "name": "singular-stil",
+  "colors": {
+    "calm": "#2A66A8",
+    "angry": "#BF3329",
+    "happy": "#2B7549",
+    "line": "#FFFFFF",
+    "text": "#FFFFFF"
+  },
+  "fonts": {
+    "text": "Nunito",
+    "headline": "Nunito",
+    "weights": {
+      "text": 700,
+      "headline": 800
+    }
+  },
+  "typeScale": {
+    "h1": 0.085,
+    "caption": 0.046
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "maxSec": 60
+  },
+  "motion": {
+    "easeMove": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "moodSec": 0.6,
+    "rageSec": 0.15,
+    "leadFrames": 3,
+    "wobblePx": 1.5,
+    "wobbleHz": 8
+  },
+  "layout": {
+    "safeArea": 0.05,
+    "groundY": 0.68,
+    "stroke": 10
+  },
+  "captions": {
+    "enabled": true,
+    "position": "bottom",
+    "maxWords": 6
+  },
+  "audio": {
+    "model": "eleven_v3",
+    "language": "de",
+    "masterLufs": -14,
+    "truePeakDb": -1,
+    "musicBelowVoiceDb": 20
+  }
+}

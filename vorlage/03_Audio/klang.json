@@ -1,0 +1,13 @@
+{
+ "sfx": true,
+ "sfx_pegel": 0,
+ "musik": { "pegel": -31, "prompt": "Playful small jazz combo, instrumental: upright bass, brushed drums, muted trumpet, clarinet. Dry, cheeky, sneaky, light swing, 120 bpm, sparse arrangement that leaves room for a narrator. No vocals." },
+ "geraeusche": {
+  "schritt": { "sekunden": 0.5, "prompt": "One single soft leather shoe footstep on a wooden stage floor, dry, close, no reverb" },
+  "kratzen": { "sekunden": 2, "prompt": "Felt pen drawing one long line on paper, dry scratching, close microphone" },
+  "seil": { "sekunden": 3, "prompt": "Thick rope creaking under tension while being pulled in jerks, dry" },
+  "saite": { "sekunden": 1.5, "prompt": "Single plucked rubber band snapping tight with a short twang, comedic, dry" },
+  "ribbeln": { "sekunden": 2, "prompt": "Knitted sweater unravelling very fast, yarn whizzing, comedic, dry" },
+  "reissen": { "sekunden": 1, "prompt": "Rubber shoe soles braking hard on a smooth floor, short comedic squeak" }
+ }
+}
