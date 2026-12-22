@@ -19,7 +19,7 @@ const Zeichnung: React.FC<{ t: number; format: string; breite?: number }> = ({ t
         {f.fein.map((d, i) => <path key={`f${i}`} strokeWidth={f.strich * 0.68} d={d} />)}
       </g>
       <ellipse cx={f.eye.x} cy={f.eye.y} rx={f.eye.rx} ry={f.eye.ry} fill="#FFFFFF" />
-      {f.caption ? <text x={w / 2} y={h * (h > w ? 0.79 : 0.9)} textAnchor="middle" fill="#FFFFFF" fontFamily="Nunito" fontWeight={700} fontSize={Math.min(w, h) * 0.046}>{f.caption}</text> : null}
+      {f.caption ? <text x={w / 2} y={h * (h > w ? 0.79 : 0.9)} textAnchor="middle" fill="#FFFFFF" style={{ fontFamily: 'Nunito', fontWeight: 700, fontSize: Math.min(w, h) * 0.046 }}>{f.caption}</text> : null}
     </svg>
   );
 };

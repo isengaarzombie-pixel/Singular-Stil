@@ -15,9 +15,9 @@
     schautRunter: { ziel: { bend: .28, head: -26 } },
     schimpft:   { ziel: { arm: 98, elbow: 60, point: 1, bend: -.1, head: 20, zorn: 1.2 }, dazu: (t, d, T) => ({ arm: 7 * Math.sin(T * 13), head: 3 * Math.sin(T * 13 + 1) }) },
     tobt:       { f: .18, ziel: { arm: 95, elbow: 58, faust: 1, bend: .3, head: 18, hat: -8, zorn: 1.2 }, dazu: (t, d, T) => { const b = Math.abs(Math.sin(t * 8.4)), rs = Math.sin(T * 16.8);
-      return { bend: .3 * rs, head: 13 * Math.sin(T * 16.8 + 1), hat: 7 * Math.sin(T * 25), hatUp: 52 * b * b, arm: 46 * rs, step: .9 * b, lift: 46 * b, sq: -.13 * Math.pow(1 - b, 3), quake: 34, wackel: 1 }; } },
+      return { bend: .3 * rs, head: 13 * Math.sin(T * 16.8 + 1), hat: 7 * Math.sin(T * 25), hatUp: 52 * b * b, arm: 46 * rs, step: .9 * b, lift: 46 * b, sq: -.13 * Math.pow(1 - b, 3), quake: 34, wackel: 1, raus: 1 }; } },
     autsch:     { f: .12, ziel: { arm: 100, elbow: 50, head: 20, staunen: 1 }, dazu: (t, d, T) => { const h = Math.abs(Math.sin(t * 7.5)), ps = Math.sin(T * 21);
-      return { bend: .22 * ps, head: 9 * Math.sin(T * 21 + 1), hatUp: 30 * h, arm: 34 * ps, lift: 62 * h, sq: -.08 * Math.pow(1 - h, 3), quake: 8 }; } },
+      return { bend: .22 * ps, head: 9 * Math.sin(T * 21 + 1), hatUp: 30 * h, arm: 34 * ps, lift: 62 * h, sq: -.08 * Math.pow(1 - h, 3), quake: 8, raus: 1 }; } },
     wartet:     { ziel: { arm: 40, elbow: 36, head: 22, zorn: .8 }, dazu: (t, d, T) => ({ elbow: 16 * Math.sin(T * 15), step: .25 * Math.max(0, Math.sin(T * 9)) }) },
     zieht:      { f: .35, ziel: { arm: 78, elbow: 22, faust: 1, bend: -.6, head: 6, step: .8, zorn: 1 }, dazu: (t, d, T) => ({ bend: .28 * Math.sin(T * 9.5), elbow: -16 * Math.sin(T * 9.5) }) },
     jubelt:     { ziel: { arm: 112, elbow: 40, faust: 1, bend: -.15, head: 16, zorn: 0 }, dazu: (t, d, T) => { const h = Math.abs(Math.sin(t * 6)); return { lift: 44 * h, hatUp: 26 * h * h, sq: -.07 * Math.pow(1 - h, 3), arm: 8 * Math.sin(T * 12) }; } },
@@ -45,7 +45,7 @@
 
   function pose(t) {
     const g = R.gehen.find(([a, b]) => t >= a && t < b + .2), walk = g ? on(t, g[0], g[1] + .15, .3) : 0, ph = g ? t * 7.2 * Math.abs(g[2] || 200) / 200 : 0;
-    const p = { x: weg(t), bend: .02 + (g && g[2] < 0 ? -.2 : .1) * walk, head: 4 + 2 * walk * Math.sin(ph), hat: 0, hatUp: 0, arm: 38, elbow: 36, point: 0, faust: 0, step: 0, lift: 0, sq: 1, staunen: 0, quake: 0, wackel: 0,
+    const p = { x: weg(t), bend: .02 + (g && g[2] < 0 ? -.2 : .1) * walk, head: 4 + 2 * walk * Math.sin(ph), hat: 0, hatUp: 0, arm: 38, elbow: 36, point: 0, faust: 0, step: 0, lift: 0, sq: 1, staunen: 0, quake: 0, wackel: 0, raus: 0,
       zorn: mv(t, .35, R.laune.map(([t0, l]) => [t0, l === 'wut' ? 1 : l === 'froh' ? .1 : .35, .4])) };
     for (const [t0, name, d] of R.gesten) { const G1 = GESTEN[name], f = G1.f || .3; if (t < t0 || t > t0 + d) continue;
       const w = E.io(on(t, t0, t0 + d, Math.min(f, d / 2))); for (const k in G1.ziel) p[k] = lerp(p[k], G1.ziel[k], w);
@@ -66,7 +66,8 @@
     for (const [t0, o, d = 1.2] of R.kamera) if (t >= t0) { const w = E.io(clamp((t - t0) / d)), z = fm.schmal && o.zoomSchmal || o.zoom || 1, breit = fm.w / Z / z;
       k = { zoom: lerp(k.zoom, z, w), m: lerp(k.m, o.bei !== undefined ? o.bei : p.x + (o.vor === undefined ? .06 : o.vor) * breit, w), hoch: lerp(k.hoch, o.hoch || 0, w) }; }
     const y = p.y, folgt = y > 20 ? y - 20 : y < -40 ? y + 40 : 0;
-    p.z = Z * k.zoom; if (fm.schmal) { const h = fm.w / 2 / p.z - 190; k.m = clamp(k.m, p.x - h, p.x + h); } // Hochformat: Figur bleibt immer im Bild
+    p.z = Z * lerp(k.zoom, Math.min(k.zoom, .92), clamp(p.raus)); // beim Hüpfen etwas weiter weg, damit der Hut im Bild bleibt
+    if (fm.schmal) { const h = fm.w / 2 / p.z - 190; k.m = clamp(k.m, p.x - h, p.x + h); } // Hochformat: Figur bleibt immer im Bild
     p.m = k.m + 8 * p.wackel * Math.sin(t * 41); p.camY = -(folgt + k.hoch) + 7 * p.wackel * Math.sin(t * 37);
   }
 
