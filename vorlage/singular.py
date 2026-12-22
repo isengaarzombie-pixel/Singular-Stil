@@ -281,7 +281,8 @@ def export(o):
     mischen(o); X.mkdir(exist_ok=True); name = re.sub(r"[^a-z0-9]+", "-", lies(A / "dialog.json").get("titel", "folge").lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}))).strip("-")
     r = C / f"out/render_{o.format}.mp4"; z = X / f"{name}_{o.format}{o.zusatz}.mp4"
     lauf("npx", "remotion", "render", "src/index.tsx", f"Folge-{o.format}", r, "--codec=h264", "--crf=16", "--color-space=bt709", "--pixel-format=yuv420p", "--log=error", cwd=REM)
-    lauf(sys.executable, "-m", "mgtools", "finish", r, "--format", o.format.replace("x", ":"), "--fps", FPS, "--true-peak", "-1.5", "--aus", z, cwd=ROOT)
+    # mix.wav hat schon -14 LUFS und begrenzte Spitzen, der Render schon das Zielformat: nur umpacken. Eine zweite Normalisierung (mgt finish) übersteuerte.
+    lauf("ffmpeg", "-y", "-v", "error", "-i", r, "-c", "copy", "-movflags", "+faststart", z)
     c = subprocess.run([sys.executable, str(ROOT / "werkzeug/qa_check.py"), str(z), "--voice", str(A / "voice.wav")]).returncode; print("Fertig:" if not c else "QA hat Fehler gemeldet:", z); return c
 
 
