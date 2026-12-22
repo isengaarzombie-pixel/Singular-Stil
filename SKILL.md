@@ -23,7 +23,7 @@ Direkt danach kommt die Themenauswahl als Multiple Choice (Frage-Tool `AskUserQu
 - vor allem, was Geld oder Credits kostet: Menge nennen, Zustimmung abwarten
 - an den Toren **[STOPP]** auf das GO des Nutzers warten
 
-## Die sieben Stilregeln (MUSS)
+## Die acht Stilregeln (MUSS)
 
 1. **Eine Linie.** Boden, Figur und Dinge sind ein einziger durchgehender Strich. Sie reißt nur, wenn die Geschichte es verlangt (ein Loch).
 2. **Nur die Außenlinie.** Körper, Arme und Beine verschmelzen zu einer Silhouette. Innen gibt es nur Lid, Pupille und Mundstrich. Den Rest zeichnet die Fantasie des Zuschauers.
@@ -32,6 +32,8 @@ Direkt danach kommt die Themenauswahl als Multiple Choice (Frage-Tool `AskUserQu
 5. **Der Erzähler ist trocken, die Figur brabbelt.** Erzähler: kurze Sätze, keine Witze erklären. Herr Singular: Fantasiesprache, nie echte Wörter.
 6. **Die Figur versteht das Thema nicht und regt sich auf.** Der Zuschauer versteht es durch sie.
 7. **Die letzten Sekunden drehen etwas um.** Schlussgag statt Endscreen.
+
+8. **Der Zeichner patzt.** Das ist der Geist des Stils: Der unsichtbare Zeichner vergisst etwas oder zeichnet etwas Falsches, Herr Singular regt sich nach oben hin auf und verlangt die Ausbesserung, dann wird vor seinen Augen ausgebessert. Mindestens einmal pro Folge, ungefähr einmal je 90 Sekunden. Eine Folge ohne Zeichnerfehler ist nicht fertig, `pruefen` lehnt sie ab.
 
 Begründungen, Maße und Verbote: `references/stil.md`.
 
@@ -55,6 +57,7 @@ Das Storyboard kommt bewusst **vor** der Vertonung: `stumm` schätzt die Zeiten 
 
 - **`kern.js` nie ändern.** Dort steckt die freigegebene Figur. Neue Dinge kommen als Form in `folge.js`, neue Gesten nur, wenn keine der 19 passt.
 - **`05_Code/figur/folge.js` ist die einzige Datei, die pro Folge neu geschrieben wird**, dazu `dialog.json`. `references/regie.md` vorher lesen.
+- **Zeichnerfehler schon im Skript einplanen**, nicht erst im Bild: Jeder braucht eine Zeile von Herrn Singular und danach mindestens 1 s Pause zum Ausbessern. In `folge.js` unter `patzer` eintragen.
 - **Zeiten nur über `von()`, `bis()`, `wort()`** angeben. Feste Sekunden höchstens als kleiner Versatz.
 - **Nach jeder Regieänderung:** `pruefen` (Exit 0 nötig), dann `bogen` und das Bild wirklich ansehen. Erst dann zeigen.
 - **Immer nur eine Fassung rendern.** Weitere Formate nur auf ausdrücklichen Wunsch.

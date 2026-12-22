@@ -11,6 +11,7 @@ Singular.folge(({ von, bis, wort, dauer }) => ({
   loecher:  [{ x: 900, breite: 380, von: von(6), zu: bis(9) }],
   kamera:   [[von(5), { zoom: .66, bei: 560 }, 1.3]],
   klaenge:  [[von(6), 'schreck', -13]],
+  patzer:   [[wort(3, 'Brot') - .1, von(4), bis(4) + .6, 'Kaktus statt Brot']],
   ende:     { art: 'versinkt', t: wort(11, 'kleiner') },
 }));
 ```
@@ -59,6 +60,17 @@ Ein einziger Zug von `[0, 0]` nach `[breite, 0]`, y nach oben. Dritter Wert: `1`
 
 **`kamera`** `[zeit, { zoom, vor | bei, hoch, zoomSchmal }, dauer = 1.2]`. Ohne Eintrag folgt sie der Figur. `vor`: wie weit links der Mitte die Figur steht (0,2 = viel Platz nach rechts). `bei`: fester Weltpunkt. `hoch`: Ausschnitt nach oben schieben (Minus = nach unten). `zoom` .6 bis 1.1. `zoomSchmal` nur für Hochformate.
 
+**`patzer`** `[fehler sichtbar, beschwerde, ausgebessert, 'was']`. Pflicht, siehe „Der Geist“ in `stil.md`. Das Feld zeichnet nichts, es meldet die Zeichnerfehler an `pruefen`: mindestens einer je 90 Sekunden, Beschwerde frühestens 0,5 s nach dem Fehler, Herr Singular muss dabei sprechen. Gezeichnet wird mit den normalen Feldern:
+```js
+dinge: [
+  { x: 330, form: 'kaktus', von: wort(3, 'Brot') - .1, weg: bis(4) + .1 },  // falsch, verschwindet nach der Beschwerde
+  { x: 330, form: 'brot',   von: bis(4) + .6 },                             // richtig, 0,5 s Abstand
+],
+loecher: [{ x: 900, breite: 420, von: von(6), zu: bis(7) - .5 }],           // Boden vergessen, schließt sich auf Zuruf
+gesten:  [[wort(3, 'Brot') + .2, 'erschrickt', .9], [von(4) - .1, 'schimpft', bis(4) - von(4) + .3]],
+```
+Der nächsten Zeile in `dialog.json` eine `pause` ab 1 geben, sonst redet der Erzähler in die Ausbesserung.
+
 **`ende`** `{ art: 'aufribbeln', t }` braucht mindestens 5 s bis zum Schluss: Boden zieht sich ein, er löst sich vom Rücken bis zum Gesicht auf, das Auge plumpst auf die Linie. `{ art: 'versinkt', t }`: er taucht in die Linie. Ohne `ende` bleibt er stehen oder geht aus dem Bild.
 
 **`klaenge`** `[zeit, name, pegel, länge?]` für Zusätzliches. Schritte, Stampfen, Wachsen, Reißen, Aufribbeln entstehen von selbst.
@@ -74,6 +86,7 @@ Ein einziger Zug von `[0, 0]` nach `[breite, 0]`, y nach oben. Dritter Wert: `1`
 
 ## Checkliste am Kontaktbogen
 - [ ] Figur gut im Bild, Hut und Hände nicht abgeschnitten
+- [ ] Zeichnerfehler: je ein Bild vom Fehler, von der Beschwerde und vom Ergebnis. Erkennt man den Fehler sofort?
 - [ ] Jedes Ding ohne Erklärung erkennbar
 - [ ] Kein Arm kreuzt ein Ding
 - [ ] Linie läuft überall durch, keine doppelten Striche

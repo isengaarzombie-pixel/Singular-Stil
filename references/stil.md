@@ -9,6 +9,31 @@
 - Er schaut immer nach rechts. Er kann rückwärts gehen, aber sich nicht umdrehen.
 - All das erledigt `kern.js`. Gezeichnet wird er nie neu.
 
+## Der Geist: Zeichner gegen Figur
+Herr Singular weiß, dass er gezeichnet wird. Der Zeichner ist unsichtbar, schlampig und gibt nie eine Antwort außer der nächsten Linie. Dieser Streit trägt jede Folge, egal welches Thema.
+
+Der Ablauf hat immer vier Takte:
+1. **Fehler** (1 bis 2 s stehen lassen): Der Zeichner vergisst etwas oder zeichnet etwas Falsches. Der Erzähler redet ungerührt weiter.
+2. **Beschwerde:** Herr Singular stutzt, schimpft nach oben oder zeigt hin. „Hallo? Drucki, drucki! Zack, zack!“, „Nö! Da drübi! Da!“, „Ö? Ö? Ö?“. „Skribolo“ ist sein Wort für den Zeichner.
+3. **Ausbesserung:** Das Falsche verschwindet in der Linie, das Richtige wächst heraus. Der Erzähler wartet solange (Pause ab 1 s).
+4. **Quittung:** Er nickt, freut sich oder findet das Nächste.
+
+Bild: `bilder/zeichnerfehler.png`.
+
+| Art | Beispiel |
+|---|---|
+| Vergessen | Mitten im Weg fehlt der Boden. Er ruft, die Linie schließt sich |
+| Falsches Ding | Kaktus statt Brot, Zwei statt Eins |
+| Wörtlich genommen | Der Erzähler sagt „Zentralbank“, gezeichnet wird eine Parkbank |
+| Falscher Ort | Die Wahlurne steht hinter ihm |
+| Falsche Größe | Der Geldsack ist winzig. Er tobt, bekommt einen riesigen, und der schrumpft |
+| Boshaft erfüllt | Er bekommt genau, was er verlangt hat, und es schadet ihm |
+
+- Mindestens einer pro Folge, etwa einer je 90 Sekunden, der erste in den ersten 45 Sekunden. Arten wechseln, keine zweimal hintereinander.
+- Der Fehler muss **ohne Erklärung als Fehler erkennbar** sein: deutlich falsches, bekanntes Ding. Etwas bloß Umgedrehtes oder Schiefes erkennt niemand.
+- Er darf die Sachaussage nicht verfälschen. Zahlen, Säulen und Kurven bleiben richtig, falsch ist die Requisite.
+- Am besten hängt der Fehler am Thema.
+
 ## Bild
 - Strich 11 px bei 1080 Zeilen, weiß, runde Enden. Hintergrund eine Farbfläche.
 - Blau `#2A66A8` ruhig, Rot `#BF3329` Wut, Grün `#2B7549` versöhnt. Rot kommt schlagartig (0,15 s), der Rest weich (0,6 s). Rot höchstens ein- bis zweimal, sonst verliert es seine Kraft.
@@ -51,5 +76,5 @@ Aufbau für 45 bis 60 Sekunden, etwa 16 Dialogzeilen und 80 bis 110 Erzählerwö
 ## Verbote
 - Keine Innenlinien, Füllungen, Schatten, Glows, Verläufe, zweite Strichfarbe.
 - Keine Nachbildung bestehender Linienfiguren: weder Name, Umriss, Stimme noch Musik von „La Linea“ oder anderen.
-- Kein sichtbarer Zeichner, keine Hand mit Stift.
+- Kein sichtbarer Zeichner, keine Hand mit Stift. Man merkt ihn nur an seinen Fehlern.
 - Kein Logo, kein Abo-Aufruf im Bild.

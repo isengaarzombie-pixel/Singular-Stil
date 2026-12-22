@@ -52,7 +52,7 @@ Nennt der Nutzer über „Sonstiges“ schon ein eigenes Thema, Runde B überspr
 
 ## Schritt 2 · Idee
 
-`stil.md` und `themen.md` lesen. Bei Sachthemen zuerst die Fakten klären. Dann **drei Bildideen** entwickeln, die sich wirklich unterscheiden. Jede beantwortet: Was ist die Linie hier? Woran scheitert er? Wie dreht sich der Schluss um?
+`stil.md` und `themen.md` lesen. Bei Sachthemen zuerst die Fakten klären. Dann **drei Bildideen** entwickeln, die sich wirklich unterscheiden. Jede beantwortet: Was ist die Linie hier? Was vergisst oder verpatzt der Zeichner? Woran scheitert er? Wie dreht sich der Schluss um?
 
 | Header | Frage | Optionen |
 |---|---|---|
@@ -65,7 +65,7 @@ Die Empfehlung beim Schluss richtet sich nach der Idee, nicht nach der Reihenfol
 
 ## Schritt 3 · Skript [STOPP]
 
-`03_Audio/dialog.json` schreiben (Regeln in `stil.md`), Humanizer-Skill anwenden, falls vorhanden. Vollständig zeigen: Zeile, Sprecher, Text und daneben, was man sieht.
+`03_Audio/dialog.json` schreiben (Regeln in `stil.md`), Humanizer-Skill anwenden, falls vorhanden. Zeichnerfehler einplanen (`stil.md`, „Der Geist“), jeder mit Beschwerdezeile. Vollständig zeigen: Zeile, Sprecher, Text und daneben, was man sieht. Zeichnerfehler dabei kennzeichnen.
 
 | Header | Frage | Optionen |
 |---|---|---|

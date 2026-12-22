@@ -1,6 +1,6 @@
 # Singular-Stil
 
-Ein Skill für Claude Code, mit dem du Videos im Stil von **Herrn Sebastian Singular** machst: ein grantiger kleiner Mann aus einer einzigen weißen Linie, ein trockener Erzähler und ein Problem, das er nicht versteht. Claude führt dich mit **Multiple-Choice-Fragen** vom Thema bis zum fertigen Video.
+Ein Skill für Claude Code, mit dem du Videos im Stil von **Herrn Sebastian Singular** machst: ein grantiger kleiner Mann aus einer einzigen weißen Linie, ein trockener Erzähler, ein schlampiger Zeichner und ein Problem, das er nicht versteht. Claude führt dich mit **Multiple-Choice-Fragen** vom Thema bis zum fertigen Video.
 
 ![Szenen aus der Referenzfolge „Das Loch“](bilder/das-loch.png)
 
@@ -39,9 +39,14 @@ Dann in Claude Code `/singular-stil` eingeben oder sagen: „Mach eine neue Folg
 Der Stil muss nicht nachgebaut werden, er ist Code:
 
 - **Die Figur** als eine geschlossene Silhouette, mit Gehen, Mundbewegung und 19 Gesten
+- **Der Streit mit dem Zeichner:** Der unsichtbare Zeichner vergisst etwas oder zeichnet Falsches, Herr Singular schimpft, es wird ausgebessert. Pflicht in jeder Folge, die Prüfung achtet darauf
 - **32 Dinge**, die aus der Linie wachsen, dazu Treppen, Berge, Kurven und Löcher
 - **Eine Regieliste pro Folge.** Nur sie und der Dialog werden neu geschrieben
 - **Eine Prüfung Bild für Bild:** Ist es wirklich eine Linie, springt etwas, ragt etwas aus dem Bild?
+
+Der Zeichner patzt, Herr Singular beschwert sich, es wird ausgebessert (Zwei statt Eins, Boden vergessen, Parkbank statt Zentralbank):
+
+![Zeichnerfehler](bilder/zeichnerfehler.png)
 
 ![Gesten](bilder/gesten.png)
 ![Formen](bilder/formen.png)

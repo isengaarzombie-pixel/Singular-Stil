@@ -20,8 +20,13 @@ for (let i = 0; i < D.frames; i++) { const t = i / D.fps, f = S.frame(t, FM);
   v = f.eye; }
 if (luecke > 9) melde(`Umriss der Figur hat einen Sprung (${luecke.toFixed(1)} Einheiten), kern.js verändert?`, 0);
 for (const k of Object.keys(mangel)) if (k.includes('halb geduckt') && mangel[k].length < D.fps) delete mangel[k]; // kurzes Ducken beim Vorbeigehen ist gewollt
+if (S.regie) { // Geist des Stils: Der Zeichner patzt, Herr Singular beschwert sich, es wird ausgebessert (nicht bei voller Handregie)
+  const Z = S.regie.patzer, soll = Math.max(1, Math.round(D.duration / 90)), sagt = (a, b) => D.zeilen.some(l => l.sprecher === 'singular' && l.start < b && l.end > a);
+  if (Z.length < soll) melde(`Zu wenige Zeichnerfehler: ${Z.length} von ${soll} (Feld patzer, references/regie.md)`, 0);
+  for (const [a, b, c, was] of Z) { if (!(b - a >= .5 && c > b && c < D.duration)) melde(`Zeichnerfehler „${was}“: Reihenfolge Fehler, mindestens 0,5 s später Beschwerde, dann Ausbesserung`, a); if (!sagt(b - .3, c + .3)) melde(`Zeichnerfehler „${was}“: Herr Singular beschwert sich nicht`, b); }
+}
 const e = Object.entries(mangel);
 console.log(`${FM}: ${D.frames} Bilder, ${D.duration} s${D.stumm ? ' (Zeiten geschätzt, noch ohne Stimme)' : ''}. Luft über dem Hut mindestens ${oben[0].toFixed(0)} px bei ${oben[1].toFixed(1)} s.`);
 for (const [k, T] of e) console.log(`- ${k}: ${T.length} Bilder, ${T[0].toFixed(2)} bis ${T[T.length - 1].toFixed(2)} s`);
-console.log(e.length ? 'NICHT BESTANDEN' : 'Bestanden: eine durchgehende Linie, nichts springt, nichts ragt heraus.');
+console.log(e.length ? 'NICHT BESTANDEN' : 'Bestanden: eine durchgehende Linie, nichts springt, nichts ragt heraus.' + (S.regie ? ` Zeichnerfehler: ${S.regie.patzer.length}.` : ''));
 process.exit(e.length ? 1 : 0);

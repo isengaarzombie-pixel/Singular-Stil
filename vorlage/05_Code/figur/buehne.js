@@ -1,5 +1,5 @@
 // Bühne: macht aus einer Regieliste (folge.js) den fertigen Film. Reine Funktion der Zeit, deterministisch, ohne DOM.
-// Singular.folge(({ von, bis, dauer }) => ({ gehen, gesten, laune, gelaende, dinge, loecher, kamera, ende })), siehe references/regie.md
+// Singular.folge(({ von, bis, dauer }) => ({ gehen, gesten, laune, gelaende, dinge, loecher, kamera, patzer, ende })), siehe references/regie.md
 (function (G) {
   const S = G.Singular, { F, clamp, lerp, E, mv, toPath, outline, mouth, dist, on, from } = S, Z = 1.3;
   const LAUNEN = { ruhig: 'calm', wut: 'angry', froh: 'happy' };
@@ -155,7 +155,7 @@
     const wort = (n, w) => { const f = z(n).worte.find(q => q.word.toLowerCase().includes(w.toLowerCase())); if (!f) throw new Error(`Wort „${w}“ steht nicht in Zeile ${n}`); return f.start; };
     const r = bau({ von: n => z(n).start, bis: n => z(n).end, wort, dauer: G.SINGULAR_DATA.duration });
     const nachZeit = (a, i = 0) => liste(a).slice().sort((p, q) => p[i] - q[i]);
-    R = { start: 0, auftritt: 1.2, untertitel: false, ...r, gehen: nachZeit(r.gehen), gesten: nachZeit(r.gesten), laune: nachZeit(r.laune), kamera: nachZeit(r.kamera), gelaende: nachZeit(r.gelaende), dinge: liste(r.dinge), loecher: liste(r.loecher), klaenge: nachZeit(r.klaenge) };
+    R = { start: 0, auftritt: 1.2, untertitel: false, ...r, gehen: nachZeit(r.gehen), gesten: nachZeit(r.gesten), laune: nachZeit(r.laune), kamera: nachZeit(r.kamera), gelaende: nachZeit(r.gelaende), dinge: liste(r.dinge), loecher: liste(r.loecher), klaenge: nachZeit(r.klaenge), patzer: nachZeit(r.patzer) };
     const fehler = [];
     for (const [t, n, d] of R.gesten) { if (!GESTEN[n]) fehler.push(`Unbekannte Geste „${n}“ bei ${t}`); if (!(d > 0)) fehler.push(`Geste „${n}“ bei ${t} braucht eine Dauer`); }
     for (const [t, l] of R.laune) if (!LAUNEN[l]) fehler.push(`Unbekannte Laune „${l}“ bei ${t}`);
