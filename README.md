@@ -76,5 +76,8 @@ python singular.py export       # 06_Export/, zunächst ohne Stimme
 
 - Herr Sebastian Singular ist eine eigenständige Figur. Bitte keine bestehenden Linienfiguren nachbilden.
 - Remotion braucht für Firmen ab 4 Personen eine kostenpflichtige Lizenz.
-- Nunito steht unter der SIL Open Font License 1.1.
 - Entstanden aus der Motion-Graphics-Pipeline, nutzt [motion-graphics-tools](https://github.com/isengaarzombie-pixel/motion-graphics-tools).
+
+## Lizenz
+
+[MIT](LICENSE). Ausgenommen ist die mitgelieferte Schrift Nunito, sie steht unter der [SIL Open Font License 1.1](vorlage/05_Code/remotion/public/nunito-LICENSE.txt).
